@@ -78,7 +78,7 @@ footer{max-width:1320px;margin:0 auto 76px;padding:0 22px;color:#92938a;font-siz
 <div class="notice">A little corner of the internet for every interest.</div>
 </aside>
 <main>
-<div class="feed-head"><div><h1 id="feedTitle">Your home feed</h1><div class="feed-switch" aria-label="Choose feed"><button class="active" id="forYouTab">For You</button><button id="followingTab">Following</button></div></div><div class="sortbar" aria-label="Sort posts"><button class="active" data-sort="hot">Hot</button><button data-sort="new">New</button><button data-sort="top">Top</button></div></div>
+<div class="feed-head"><div><h1 id="feedTitle">Your home feed</h1><div id="communityMembership"></div><div class="feed-switch" aria-label="Choose feed"><button class="active" id="forYouTab">For You</button><button id="followingTab">Following</button></div></div><div class="sortbar" aria-label="Sort posts"><button class="active" data-sort="hot">Hot</button><button data-sort="new">New</button><button data-sort="top">Top</button></div></div>
 <section class="panel composer"><div class="avatar" id="composerAvatar">K</div><button class="fakeinput" id="openComposer">Start a post in the community...</button><button class="btn small" id="composerButton">Post</button></section>
 <section id="feed" aria-live="polite"></section>
 </main>
@@ -135,6 +135,7 @@ let liveChannel = null;
 let specialPostIds = null;
 let activeFeature = "";
 let hiddenPostIds = new Set();
+let joinedCommunityIds = new Set();
 
 const $ = s => document.querySelector(s);
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -167,6 +168,7 @@ async function loadCommunities(){
   const {data,error}=await db.from("communities").select("id,name,description").not("created_by","is",null).order("name");
   if(error)throw error;
   communities=(data||[]).map(c=>({...c,icon:({general:"💬",gaming:"🎮",technology:"💻",art:"🎨",questions:"❔"})[c.name]||"🍋"}));
+  joinedCommunityIds=new Set();if(currentUser){const mine=await db.from("community_members").select("community_id").eq("user_id",currentUser.id);if(mine.error)throw mine.error;joinedCommunityIds=new Set((mine.data||[]).map(x=>x.community_id));}
   renderCommunities();
 }
 function renderCommunities(){
@@ -303,7 +305,7 @@ function featureCss(){if(document.getElementById("featureCss"))return;const styl
 function render(){
   const list=getVisiblePosts();
   const titles={home:"Your home feed",popular:"Popular posts",new:"New posts",videos:"Videos",shorts:"Shorts"};
-  $("#feedTitle").textContent=selectedCommunity==="all"?(titles[feedMode]||"Your home feed"):"lemon/"+community(selectedCommunity).name;
+  $("#feedTitle").textContent=selectedCommunity==="all"?(titles[feedMode]||"Your home feed"):"lemon/"+community(selectedCommunity).name;const membership=$("#communityMembership");if(membership){if(selectedCommunity==="all")membership.innerHTML="";else membership.innerHTML=currentUser?(joinedCommunityIds.has(selectedCommunity)?'<button class="btn secondary small" data-community-membership="leave">Leave community</button>':'<button class="btn small" data-community-membership="join">＋ Join community</button>'):"<span class=media-note>Sign in to join this community.</span>";}
   $("#feed").innerHTML=list.length?list.map(p=>{
     const c=community(p.community_id),vote=p.myVote||0;
     const media=renderPostMedia(p);
@@ -357,6 +359,7 @@ featureCss();
 document.addEventListener("click",async e=>{
   const feature=e.target.closest("[data-feature]");if(feature){openFeature(feature.dataset.feature);return}
   const c=e.target.closest("[data-community]");if(c){activeFeature="";specialPostIds=null;selectCommunity(c.dataset.community);return}
+  const membershipAction=e.target.closest("[data-community-membership]");if(membershipAction){if(!currentUser){openAuth("signin");return}const action=membershipAction.dataset.communityMembership,result=action==="join"?await db.from("community_members").insert({community_id:selectedCommunity,user_id:currentUser.id,role:"member"}):await db.from("community_members").delete().eq("community_id",selectedCommunity).eq("user_id",currentUser.id);if(result.error){showError(result.error);return}await loadCommunities();render();return;}
   const postEl=e.target.closest("[data-post]");if(!postEl)return;
   const p=posts.find(x=>x.id===postEl.dataset.post);if(!p)return;
   if(e.target.closest("[data-hide]")){hiddenPostIds.add(p.id);render();return;}

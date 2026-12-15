@@ -25,7 +25,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .notice{font-size:12px;color:#77786f;background:#f7f7f2;border-radius:10px;padding:11px 12px;margin-top:13px}
 .media-player{display:block;width:100%;max-height:440px;aspect-ratio:16/9;object-fit:contain;background:#111;border-radius:13px;margin:13px 0}.media-image{display:block;max-width:100%;max-height:620px;object-fit:contain;border-radius:13px;margin:13px auto}.poll-options{display:grid;gap:8px;margin:12px 0}.poll-option{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);background:#fffdf2;border-radius:9px;text-align:left}.poll-option span{color:var(--muted);font-size:12px}
 .short-player{width:min(100%,360px);max-height:640px;aspect-ratio:9/16;margin:14px auto}
-.media-note{font-size:12px;color:var(--muted);margin-top:-5px}
+.media-note{font-size:12px;color:var(--muted);margin-top:-5px}.post-avatar{width:27px;height:27px;border-radius:50%;background:#e8efdd;display:inline-grid;place-items:center;overflow:hidden;font-size:12px;font-weight:850;color:#476346;flex-shrink:0}.post-avatar img,.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.profile-banner{height:145px;border-radius:13px;background:linear-gradient(120deg,#ffe873,#fff6c5);background-size:cover;background-position:center;margin:-2px -2px 14px}.profile-avatar{width:86px;height:86px;border-radius:50%;background:#e8efdd;border:4px solid white;display:grid;place-items:center;overflow:hidden;font-size:30px;font-weight:900;margin-top:-48px;position:relative}.profile-avatar img{width:100%;height:100%;object-fit:cover}.profile-stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 0}.profile-stats b{color:var(--ink)}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin:12px 0}.gallery-grid img{width:100%;height:190px;object-fit:cover;border-radius:10px;background:#f4f1df}.link-preview{display:block;padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:#fafaf5;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}.link-preview small{display:block;color:var(--muted);margin-top:4px}.post-flair{display:inline-block;background:#fff4b5;color:#705b00;border-radius:5px;padding:1px 7px;font-size:10px;font-weight:850}
 .empty{padding:42px 20px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:5px}
 .modal-backdrop{position:fixed;inset:0;background:#17181080;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(560px,100%);background:white;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0003}#modal .modal{width:min(460px,100%);aspect-ratio:1/1;max-height:calc(100dvh - 36px);overflow-y:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{margin:0;font-size:21px}.close{border:0;background:#f1f1ec;border-radius:9px;width:34px;height:34px;font-size:20px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:800;color:#55564e}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;background:white}.field textarea{min-height:125px;resize:vertical}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.official-toggle{display:flex!important;align-items:center;gap:9px!important}.official-toggle input{width:auto!important}.official-badge{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:6px;background:#fff4b5;color:#705b00;font-size:10px;font-weight:850;letter-spacing:.3px;text-transform:uppercase}
 footer{max-width:1320px;margin:0 auto 76px;padding:0 22px;color:#92938a;font-size:11px}
@@ -79,7 +79,7 @@ footer{max-width:1320px;margin:0 auto 76px;padding:0 22px;color:#92938a;font-siz
 </aside>
 <main>
 <div class="feed-head"><div><h1 id="feedTitle">Your home feed</h1><div class="feed-switch" aria-label="Choose feed"><button class="active" id="forYouTab">For You</button><button id="followingTab">Following</button></div></div><div class="sortbar" aria-label="Sort posts"><button class="active" data-sort="hot">Hot</button><button data-sort="new">New</button><button data-sort="top">Top</button></div></div>
-<section class="panel composer"><div class="avatar">K</div><button class="fakeinput" id="openComposer">Start a post in the community...</button><button class="btn small" id="composerButton">Post</button></section>
+<section class="panel composer"><div class="avatar" id="composerAvatar">K</div><button class="fakeinput" id="openComposer">Start a post in the community...</button><button class="btn small" id="composerButton">Post</button></section>
 <section id="feed" aria-live="polite"></section>
 </main>
 <aside class="rightcol">
@@ -106,12 +106,12 @@ footer{max-width:1320px;margin:0 auto 76px;padding:0 22px;color:#92938a;font-siz
 <div class="modalhead"><h2 id="modalTitle">Create a post</h2><button class="close" id="closeModal" aria-label="Close">×</button></div>
 <form id="postForm">
 <div class="field"><label for="postCommunity">COMMUNITY</label><select id="postCommunity" required></select></div>
-<div class="field"><label for="postType">POST TYPE</label><select id="postType"><option value="text">Text post</option><option value="image">Image</option><option value="video">Video</option><option value="short">Short</option><option value="poll">Poll</option></select></div>
+<div class="field"><label for="postType">POST TYPE</label><select id="postType"><option value="text">Text post</option><option value="image">Image</option><option value="video">Video</option><option value="short">Short</option><option value="poll">Poll</option><option value="link">Link</option><option value="gallery">Image gallery</option></select></div>
 <div class="field"><label for="postTitle">TITLE</label><input id="postTitle" maxlength="180" placeholder="Give your post a clear title" required></div>
 <div class="field" id="officialPostField" hidden><label class="official-toggle"><input id="postAsOfficial" type="checkbox"> Publish this post as LemonBingo Official</label></div>
-<div class="field" id="mediaUrlField" hidden><label for="mediaUrl">MEDIA URL (OPTIONAL)</label><input id="mediaUrl" type="url" inputmode="url" placeholder="https://..."><label for="mediaFile">OR UPLOAD A FILE</label><input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"><span class="media-note">Images and videos up to 50 MB.</span></div>
+<div class="field" id="mediaUrlField" hidden><label for="mediaUrl">MEDIA URL (OPTIONAL)</label><input id="mediaUrl" type="url" inputmode="url" placeholder="https://..."><label for="mediaFile">OR UPLOAD A FILE</label><input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"><label for="galleryFiles">GALLERY IMAGES</label><input id="galleryFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><span class="media-note">Images and videos up to 50 MB each. Gallery supports up to 10 images.</span></div>
 <div class="field" id="pollOptionsField" hidden><label for="pollOptions">POLL OPTIONS</label><textarea id="pollOptions" maxlength="1200" placeholder="One option per line"></textarea><span class="media-note">Add 2–6 choices, one per line.</span></div>
-<div class="field"><label for="postBody">CAPTION / DESCRIPTION</label><textarea id="postBody" maxlength="5000" placeholder="Add a caption..."></textarea></div>
+<div class="field" id="linkUrlField" hidden><label for="linkUrl">LINK URL</label><input id="linkUrl" type="url" placeholder="https://..." inputmode="url"></div><div class="field"><label for="postFlair">POST FLAIR (OPTIONAL)</label><input id="postFlair" maxlength="24" placeholder="Discussion, Question, News..."></div><div class="field"><label for="postBody">CAPTION / DESCRIPTION</label><textarea id="postBody" maxlength="5000" placeholder="Add a caption..."></textarea></div>
 <div class="modalfoot"><button type="button" class="btn secondary" id="cancelPost">Cancel</button><button class="btn" type="submit">Publish post</button></div>
 </form>
 </div>
@@ -144,7 +144,7 @@ function timeAgo(value){const t=new Date(value).getTime();const m=Math.max(1,Mat
 function showMessage(target,message,isError=false){target.textContent=message;target.style.color=isError?"#b33b32":"#4c8b63"}
 function isOfficialAccount(){return currentUser?.app_metadata?.lemon_official===true}
 function setAuthUI(){
-  $("#authStatus").textContent = profile ? "u/"+profile.username : "";
+  $("#authStatus").textContent = profile ? "u/"+profile.username : "";$("#composerAvatar").innerHTML=profile?.avatar_url?'<img src="'+escapeHTML(profile.avatar_url)+'" alt="Your profile picture">':escapeHTML((profile?.username||"K").slice(0,1).toUpperCase());
   $("#officialPostField").hidden = !isOfficialAccount();
   if(!isOfficialAccount()) $("#postAsOfficial").checked=false;
   $("#authButton").hidden = !!currentUser;
@@ -175,11 +175,13 @@ function renderCommunities(){
   $("#postCommunity").innerHTML=communities.map(c=>'<option value="'+c.id+'">lemon/'+escapeHTML(c.name)+'</option>').join("");
 }
 async function loadPosts(){
-  const {data:raw,error}=await db.from("posts").select("id,community_id,user_id,title,body,post_type,media_url,author_label,created_at,profiles(username),communities(name)").order("created_at",{ascending:false}).limit(100);
+  const {data:raw,error}=await db.from("posts").select("id,community_id,user_id,title,body,post_type,media_url,link_url,flair,author_label,created_at,profiles(username,display_name,avatar_url),communities(name)").order("created_at",{ascending:false}).limit(100);
   if(error)throw error;
   const ids=(raw||[]).map(p=>p.id);
-  let comments=[],votes=[],polls=[];
+  let comments=[],votes=[],polls=[],postMedia=[],postAwards=[];
   if(ids.length){
+    const [mediaResult,awardsResult]=await Promise.all([db.from("post_media").select("id,post_id,media_url,position").in("post_id",ids).order("position"),db.from("post_awards").select("id,post_id,user_id,award_type").in("post_id",ids)]);
+    if(mediaResult.error)throw mediaResult.error;if(awardsResult.error)throw awardsResult.error;postMedia=mediaResult.data||[];postAwards=awardsResult.data||[];
     const pr=await db.from("polls").select("id,post_id,allow_multiple,closes_at").in("post_id",ids);
     if(pr.error)throw pr.error;
     const pollIds=(pr.data||[]).map(p=>p.id);
@@ -213,7 +215,7 @@ async function loadPosts(){
       score:pv.reduce((n,v)=>n+v.value,0),
       myVote:pv.find(v=>v.user_id===currentUser?.id)?.value||0,
       comments:comments.filter(c=>c.post_id===p.id).map(c=>({id:c.id,user_id:c.user_id,parent_id:c.parent_id||null,author:c.profiles?.username||"member",body:c.body,created_at:c.created_at})),
-      poll:polls.find(x=>x.post_id===p.id)||null};
+      mediaItems:postMedia.filter(m=>m.post_id===p.id),awards:postAwards.filter(a=>a.post_id===p.id),poll:polls.find(x=>x.post_id===p.id)||null};
   });
   render();
 }
@@ -274,9 +276,11 @@ async function openFeature(name){
       $("#markNotifications").onclick=async()=>{const {error}=await db.from("notifications").update({is_read:true}).eq("user_id",currentUser.id);if(error)showError(error);else openFeature("notifications")};return;
     }
     if(name==="profile"){
-      const {data,error}=await db.from("profiles").select("username,display_name,bio,website").eq("id",currentUser.id).single();if(error)throw error;
-      $("#feed").innerHTML='<section class="panel feature-card"><h2>My profile · '+escapeHTML(data.username)+'</h2><form id="profileEdit"><label>Display name<input name="display_name" maxlength="50" value="'+escapeHTML(data.display_name||"")+'"></label><label>Bio<textarea name="bio" maxlength="500">'+escapeHTML(data.bio||"")+'</textarea></label><label>Website<input name="website" type="url" value="'+escapeHTML(data.website||"")+'" placeholder="https://..."></label><button class="btn">Save profile</button></form></section>';
-      $("#profileEdit").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);const {error}=await db.from("profiles").update({display_name:fd.get("display_name"),bio:fd.get("bio"),website:fd.get("website")}).eq("id",currentUser.id);if(error)showError(error);else alert("Profile updated.")};return;
+      const {data,error}=await db.from("profiles").select("username,display_name,bio,website,avatar_url,banner_url").eq("id",currentUser.id).single();if(error)throw error;
+      const mine=posts.filter(p=>p.user_id===currentUser.id),karma=mine.reduce((n,p)=>n+p.score,0);
+      const [followers,following]=await Promise.all([db.from("follows").select("follower_id",{count:"exact",head:true}).eq("following_id",currentUser.id),db.from("follows").select("following_id",{count:"exact",head:true}).eq("follower_id",currentUser.id)]);
+      $("#feed").innerHTML='<section class="panel feature-card"><div class="profile-banner" style="'+(data.banner_url?'background-image:url('+JSON.stringify(data.banner_url)+')':'')+'"></div><div class="profile-avatar">'+(data.avatar_url?'<img src="'+escapeHTML(data.avatar_url)+'" alt="Profile picture">':escapeHTML((data.username||"K").slice(0,1).toUpperCase()))+'</div><h2>u/'+escapeHTML(data.username)+'</h2><div class="profile-stats"><span><b>'+karma+'</b> karma</span><span><b>'+(followers.count||0)+'</b> followers</span><span><b>'+(following.count||0)+'</b> following</span><span><b>'+mine.length+'</b> posts</span></div><form id="profileEdit"><label>Display name<input name="display_name" maxlength="40" value="'+escapeHTML(data.display_name||"")+'"></label><label>Bio<textarea name="bio" maxlength="280">'+escapeHTML(data.bio||"")+'</textarea></label><label>Website<input name="website" type="url" value="'+escapeHTML(data.website||"")+'" placeholder="https://..."></label><label>Profile picture<input name="avatar" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><label>Profile banner<input name="banner" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><button class="btn">Save profile</button></form></section><h2>Your posts</h2>'+(mine.length?mine.map(p=>'<div class="panel feature-card"><b>'+escapeHTML(p.title)+'</b><small> · '+p.score+' karma</small></div>').join(""):'<p class="media-note">No posts yet.</p>');
+      $("#profileEdit").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),updates={display_name:fd.get("display_name"),bio:fd.get("bio"),website:fd.get("website")};for(const kind of ["avatar","banner"]){const file=fd.get(kind);if(file&&file.size){if(file.size>5*1024*1024||!file.type.startsWith("image/")){alert("Profile images must be image files under 5 MB.");return}const path=currentUser.id+"/profile/"+kind+"-"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const up=await db.storage.from("lemon-media").upload(path,file,{upsert:false,contentType:file.type});if(up.error){showError(up.error);return}updates[kind+"_url"]=db.storage.from("lemon-media").getPublicUrl(path).data.publicUrl;}}const saved=await db.from("profiles").update(updates).eq("id",currentUser.id);if(saved.error)showError(saved.error);else{profile={...profile,...updates};setAuthUI();alert("Profile updated.");openFeature("profile")}};return;
     }
     if(name==="messages"){
       const {data,error}=await db.from("direct_messages").select("id,sender_id,recipient_id,body,created_at").or("sender_id.eq."+currentUser.id+",recipient_id.eq."+currentUser.id).order("created_at",{ascending:false}).limit(80);if(error)throw error;

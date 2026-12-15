@@ -467,7 +467,7 @@ async function start(){
   }catch(e){$("#feed").innerHTML='<div class="panel empty"><b>Could not connect</b>'+escapeHTML(e.message)+'</div>'}
   finally{
     const splash=$("#loadingScreen");
-    if(splash){splash.classList.add("is-hidden");setTimeout(()=>splash.remove(),500)}
+    if(splash){splash.dataset.appReady="true";if(splash.dataset.animationDone==="true")hideSplash(splash)}
   }
 }
 db.auth.onAuthStateChange((_event,session)=>{

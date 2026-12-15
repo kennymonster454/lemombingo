@@ -16,7 +16,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .layout{max-width:1320px;margin:26px auto;padding:0 22px;display:grid;grid-template-columns:225px minmax(0,680px) 285px;gap:24px;align-items:start}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
 .sidebar{padding:13px;position:sticky;top:90px}.navitem{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;border:0;background:transparent;width:100%;text-align:left;color:#4e4f47;font-weight:650}.navitem:hover,.navitem.active{background:var(--soft);color:#29291f}.navicon{width:22px;text-align:center;font-size:18px}.sideheading{font-size:11px;color:#92938a;font-weight:850;letter-spacing:1.1px;padding:22px 12px 7px;text-transform:uppercase}.community-link{display:flex;align-items:center;gap:9px;padding:9px 11px;width:100%;border:0;background:transparent;text-align:left;border-radius:9px;color:#4e4f47;font-weight:600}.community-link:hover{background:#f5f5f0}.community-dot{width:27px;height:27px;border-radius:9px;background:#f3edc9;display:grid;place-items:center;font-size:14px}
-.feed-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 15px}.feed-head h1{font-size:25px;letter-spacing:-.8px;margin:0}.sortbar{display:flex;gap:5px;background:#ecece6;border-radius:11px;padding:4px}.sortbar button{border:0;background:transparent;padding:7px 11px;border-radius:8px;color:#77786f;font-size:13px;font-weight:750}.sortbar button.active{background:white;color:var(--ink);box-shadow:0 1px 4px #00000012}
+.feed-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 15px}.feed-switch{display:flex;gap:6px;margin-top:9px}.feed-switch button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;font-size:12px;font-weight:800;color:var(--muted)}.feed-switch button.active{background:var(--soft);border-color:#e6d66d;color:var(--ink)}.feed-head h1{font-size:25px;letter-spacing:-.8px;margin:0}.sortbar{display:flex;gap:5px;background:#ecece6;border-radius:11px;padding:4px}.sortbar button{border:0;background:transparent;padding:7px 11px;border-radius:8px;color:#77786f;font-size:13px;font-weight:750}.sortbar button.active{background:white;color:var(--ink);box-shadow:0 1px 4px #00000012}
 .composer{padding:15px;margin-bottom:14px;display:flex;gap:11px;align-items:center}.avatar{height:38px;width:38px;border-radius:50%;background:#e8efdd;display:grid;place-items:center;font-weight:850;color:#476346;flex-shrink:0}.fakeinput{flex:1;text-align:left;border:1px solid var(--line);border-radius:10px;background:#f8f8f5;padding:10px 13px;color:#8a8b82}.fakeinput:hover{border-color:#d7c24e;background:white}
 .post{padding:17px 18px;margin-bottom:13px}.postmeta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;flex-wrap:wrap}.postcommunity{color:#414238;font-weight:800}.dotsep{color:#b8b8ae}.post h2{font-size:19px;line-height:1.3;letter-spacing:-.3px;margin:12px 0 7px}.postbody{color:#55564e;white-space:pre-wrap;overflow-wrap:anywhere}.postimage{margin-top:13px;border-radius:12px;background:#f7f0c6;padding:30px;text-align:center;font-size:42px}
 .postactions{display:flex;align-items:center;gap:8px;margin-top:15px}.vote{display:flex;align-items:center;gap:3px;background:#f3f3ee;border-radius:9px;padding:5px}.vote button{border:0;background:transparent;border-radius:6px;padding:2px 5px;color:#74756c;font-size:17px}.vote button.selected{color:#bd8b00}.vote strong{font-size:12px;min-width:16px;text-align:center}.action{border:0;background:transparent;color:#77786f;padding:7px 9px;border-radius:8px;font-size:13px;font-weight:700}.action:hover{background:#f2f2ed;color:#333}
@@ -32,20 +32,27 @@ footer{max-width:1320px;margin:0 auto 76px;padding:0 22px;color:#92938a;font-siz
 @media(max-width:1100px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightcol{display:none}}
 @media(max-width:700px){.topbar{height:60px;padding:0 13px;gap:12px}.brand{font-size:19px}.logo{height:33px;width:33px}.search{max-width:none}.top-actions .btn{display:none}.layout{display:block;margin:16px auto;padding:0 12px}.sidebar{display:flex;position:static;overflow-x:auto;gap:4px;padding:8px;margin-bottom:12px}.sidebar .navitem{flex:0 0 auto;width:auto;padding:8px 10px}.sidebar .sideheading,.sidebar #communityList,.sidebar .notice{display:none}.feed-head{align-items:flex-start;gap:10px;flex-direction:column}.post{padding:15px}.post h2{font-size:17px}.sortbar{width:100%}.sortbar button{flex:1}.composer{padding:11px}}
 
-/* LemonBingo first-load splash screen */
-#loadingScreen{position:fixed;inset:0;z-index:1000;background:#ffff52;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+/* LemonBingo 2.0 lemon-burst intro */
+#loadingScreen{position:fixed;inset:0;z-index:1000;background:#ffe52e;display:grid;place-items:center;overflow:hidden;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
 #loadingScreen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-.loading-title{margin:clamp(70px,20vh,150px) 18px 0;color:#f4e600;font-family:"Comic Sans MS","Trebuchet MS",cursive;font-size:clamp(54px,11vw,112px);font-weight:900;line-height:1.18;letter-spacing:2px;text-align:center;text-transform:lowercase;text-shadow:0 1px 0 #f0df00;transform:rotate(-2deg)}
-.loading-title span{display:block}
-.loading-lemon{position:absolute;right:clamp(28px,10vw,110px);bottom:clamp(48px,13vh,100px);width:62px;height:48px;border-radius:55% 48% 52% 48%;background:#f4df00;transform:rotate(-24deg);animation:lemonSpin 1s ease-in-out infinite}
-.loading-lemon:before{content:"";position:absolute;width:23px;height:15px;background:#20b34b;border-radius:90% 10% 90% 10%;right:0;top:-7px;transform:rotate(-12deg)}
-@keyframes lemonSpin{0%,100%{transform:rotate(-24deg) translateY(0)}50%{transform:rotate(24deg) translateY(-7px)}}
-@media(prefers-reduced-motion:reduce){.loading-lemon{animation:none}#loadingScreen{transition:none}}
+.loading-stage{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.loading-lemon{font-size:clamp(100px,25vw,190px);line-height:1;filter:drop-shadow(0 12px 0 #c99f16);transform-origin:center;animation:lemonShake .72s ease-in-out both}
+.loading-title{position:absolute;color:#ffef00;font-size:clamp(110px,29vw,250px);font-weight:1000;letter-spacing:-.09em;line-height:1;text-shadow:0 7px 0 #d5a900,0 14px 28px #8a690044;opacity:0;transform:scale(.25) rotate(-12deg)}
+.loading-particles{position:absolute;inset:0;pointer-events:none}
+.loading-particles i{position:absolute;left:50%;top:50%;width:clamp(9px,2vw,17px);height:clamp(9px,2vw,17px);border-radius:50%;background:#fff000;opacity:0;transform:translate(-50%,-50%)}
+#loadingScreen.exploded .loading-lemon{animation:lemonBurst .48s ease-in forwards}
+#loadingScreen.exploded .loading-particles i{opacity:1;animation:particleBurst .85s cubic-bezier(.12,.7,.25,1) forwards}
+#loadingScreen.revealed .loading-title{animation:numberReveal .65s cubic-bezier(.15,.85,.25,1.25) forwards}
+@keyframes lemonShake{0%{transform:rotate(0) scale(.5)}35%{transform:rotate(-12deg) scale(1.08)}65%{transform:rotate(12deg) scale(1)}100%{transform:rotate(-5deg) scale(1)}}
+@keyframes lemonBurst{to{transform:scale(.05) rotate(80deg);opacity:0}}
+@keyframes particleBurst{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.1);opacity:0}}
+@keyframes numberReveal{0%{opacity:0;transform:scale(.25) rotate(-12deg)}70%{opacity:1;transform:scale(1.12) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.loading-lemon,.loading-title,.loading-particles i{animation:none!important}.loading-title{opacity:1}#loadingScreen{transition:none}}
 
 </style>
 </head>
 <body>
-<div id="loadingScreen" role="status" aria-label="Loading LemonBingo"><div class="loading-title"><span>lemon</span><span>bingo</span></div><div class="loading-lemon" aria-hidden="true"></div></div>
+<div id="loadingScreen" role="status" aria-label="Loading LemonBingo 2.0"><div class="loading-stage"><div class="loading-lemon" aria-hidden="true">🍋</div><div class="loading-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="loading-title" aria-hidden="true">2.0</div></div></div>
 <header class="topbar">
 <a class="brand" href="#" aria-label="LemonBingo home"><span class="logo">🍋</span><span>LemonBingo</span></a>
 <div class="search"><span>⌕</span><input id="search" type="search" placeholder="Search posts and communities..." aria-label="Search"></div>
@@ -71,7 +78,7 @@ footer{max-width:1320px;margin:0 auto 76px;padding:0 22px;color:#92938a;font-siz
 <div class="notice">A little corner of the internet for every interest.</div>
 </aside>
 <main>
-<div class="feed-head"><h1 id="feedTitle">Your home feed</h1><div class="sortbar" aria-label="Sort posts"><button class="active" data-sort="hot">Hot</button><button data-sort="new">New</button><button data-sort="top">Top</button></div></div>
+<div class="feed-head"><div><h1 id="feedTitle">Your home feed</h1><div class="feed-switch" aria-label="Choose feed"><button class="active" id="forYouTab">For You</button><button id="followingTab">Following</button></div></div><div class="sortbar" aria-label="Sort posts"><button class="active" data-sort="hot">Hot</button><button data-sort="new">New</button><button data-sort="top">Top</button></div></div>
 <section class="panel composer"><div class="avatar">K</div><button class="fakeinput" id="openComposer">Start a post in the community...</button><button class="btn small" id="composerButton">Post</button></section>
 <section id="feed" aria-live="polite"></section>
 </main>
@@ -127,6 +134,7 @@ let authMode = "signin";
 let liveChannel = null;
 let specialPostIds = null;
 let activeFeature = "";
+let hiddenPostIds = new Set();
 
 const $ = s => document.querySelector(s);
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -210,7 +218,7 @@ async function loadPosts(){
   render();
 }
 function getVisiblePosts(){
-  let list=posts.filter(p=>(specialPostIds===null||specialPostIds.includes(p.id))&&(selectedCommunity==="all"||p.community_id===selectedCommunity)&&(feedMode!=="videos"||p.post_type==="video")&&(feedMode!=="shorts"||p.post_type==="short")&&(!searchTerm||(p.title+" "+p.body+" "+p.community+" "+p.author).toLowerCase().includes(searchTerm)));
+  let list=posts.filter(p=>!hiddenPostIds.has(p.id)&&(specialPostIds===null||specialPostIds.includes(p.id))&&(selectedCommunity==="all"||p.community_id===selectedCommunity)&&(feedMode!=="videos"||p.post_type==="video")&&(feedMode!=="shorts"||p.post_type==="short")&&(!searchTerm||(p.title+" "+p.body+" "+p.community+" "+p.author).toLowerCase().includes(searchTerm)));
   if(feedMode==="popular")list=list.filter(p=>p.score>=0);
   if(sortMode==="new"||feedMode==="new")list.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
   else if(sortMode==="top")list.sort((a,b)=>b.score-a.score);
@@ -294,7 +302,7 @@ function render(){
     const c=community(p.community_id),vote=p.myVote||0;
     const media=renderPostMedia(p);
     const pollHtml=p.poll?'<div class="poll-options">'+(p.poll.poll_options||[]).sort((a,b)=>a.position-b.position).map(o=>{const count=(p.poll.poll_votes||[]).filter(v=>v.option_id===o.id).length;return '<button class="poll-option" data-poll-option="'+o.id+'">'+escapeHTML(o.label)+' <span>'+count+' votes</span></button>'}).join("")+'</div>':"";
-    return '<article class="panel post" data-post="'+p.id+'"><div class="postmeta"><span>'+c.icon+'</span><span class="postcommunity">lemon/'+escapeHTML(c.name)+'</span><span class="dotsep">•</span><span>Posted by '+escapeHTML(p.author_label||p.author)+'</span>'+(p.author_label==='LemonBingo Official'?'<span class="official-badge">Official</span>':'')+'<span class="dotsep">•</span><span>'+timeAgo(p.created_at)+'</span></div><h2>'+escapeHTML(p.title)+'</h2>'+media+'<div class="postbody">'+escapeHTML(p.body||"")+'</div>'+pollHtml+'<div class="postactions"><div class="vote"><button data-vote="1" class="'+(vote===1?"selected":"")+'" aria-label="Upvote">▲</button><strong>'+p.score+'</strong><button data-vote="-1" class="'+(vote===-1?"selected":"")+'" aria-label="Downvote">▼</button></div><button class="action" data-comments>▤ '+p.comments.length+' comments</button><button class="action" data-save>▣ Save</button><button class="action" data-follow>♡ Follow</button><button class="action" data-block>⊘ Block</button><button class="action" data-report>⚑ Report</button><button class="action" data-edit>✎ Edit</button>'+(currentUser&&p.user_id===currentUser.id?'<button class="action" data-delete-post>Delete</button>':'')+'<button class="action" data-share>↗ Share</button></div><div class="comments" hidden><div class="comment-list">'+renderCommentTree(p.comments)+'</div><form class="comment-form"><input name="comment" maxlength="800" placeholder="'+(currentUser?"Add a comment...":"Sign in to comment")+'" required aria-label="Add a comment"><button class="btn small">Reply</button></form></div></article>';
+    return '<article class="panel post" data-post="'+p.id+'"><div class="postmeta"><span>'+c.icon+'</span><span class="postcommunity">lemon/'+escapeHTML(c.name)+'</span><span class="dotsep">•</span><span>Posted by '+escapeHTML(p.author_label||p.author)+'</span>'+(p.author_label==='LemonBingo Official'?'<span class="official-badge">Official</span>':'')+'<span class="dotsep">•</span><span>'+timeAgo(p.created_at)+'</span></div><h2>'+escapeHTML(p.title)+'</h2>'+media+'<div class="postbody">'+escapeHTML(p.body||"")+'</div>'+pollHtml+'<div class="postactions"><div class="vote"><button data-vote="1" class="'+(vote===1?"selected":"")+'" aria-label="Upvote">▲</button><strong>'+p.score+'</strong><button data-vote="-1" class="'+(vote===-1?"selected":"")+'" aria-label="Downvote">▼</button></div><button class="action" data-comments>▤ '+p.comments.length+' comments</button><button class="action" data-save>▣ Save</button><button class="action" data-hide>× Hide</button><button class="action" data-follow>♡ Follow</button><button class="action" data-block>⊘ Block</button><button class="action" data-report>⚑ Report</button><button class="action" data-edit>✎ Edit</button>'+(currentUser&&p.user_id===currentUser.id?'<button class="action" data-delete-post>Delete</button>':'')+'<button class="action" data-share>↗ Share</button></div><div class="comments" hidden><div class="comment-list">'+renderCommentTree(p.comments)+'</div><form class="comment-form"><input name="comment" maxlength="800" placeholder="'+(currentUser?"Add a comment...":"Sign in to comment")+'" required aria-label="Add a comment"><button class="btn small">Reply</button></form></div></article>';
   }).join(""):'<div class="panel empty"><b>No posts found</b>'+(feedMode==="videos"||feedMode==="shorts"?"Be the first to share one!":"Try another search or be the first to post in this community.")+'</div>';
 }
 function openModal(){if(!currentUser){openAuth("signin");return}$("#modal").classList.add("open");setTimeout(()=>$("#postTitle").focus(),50)}
@@ -318,6 +326,8 @@ function connectRealtime(){
     .subscribe();
 }
 $("#topCreate").onclick=$("#composerButton").onclick=$("#openComposer").onclick=$("#welcomeCreate").onclick=openModal;
+$("#forYouTab").onclick=()=>{activeFeature="";specialPostIds=null;selectedCommunity="all";feedMode="home";document.querySelectorAll("[data-feed]").forEach(x=>x.classList.toggle("active",x.dataset.feed==="home"));document.querySelectorAll("[data-feature]").forEach(x=>x.classList.remove("active"));$("#forYouTab").classList.add("active");$("#followingTab").classList.remove("active");render()};
+$("#followingTab").onclick=()=>{ $("#forYouTab").classList.remove("active");$("#followingTab").classList.add("active");openFeature("following")};
 $("#closeModal").onclick=$("#cancelPost").onclick=closeModal;
 $("#authButton").onclick=()=>openAuth("signin");
 $("#postType").addEventListener("change",()=>{
@@ -342,6 +352,7 @@ document.addEventListener("click",async e=>{
   const c=e.target.closest("[data-community]");if(c){activeFeature="";specialPostIds=null;selectCommunity(c.dataset.community);return}
   const postEl=e.target.closest("[data-post]");if(!postEl)return;
   const p=posts.find(x=>x.id===postEl.dataset.post);if(!p)return;
+  if(e.target.closest("[data-hide]")){hiddenPostIds.add(p.id);render();return;}
   const voteBtn=e.target.closest("[data-vote]");
   if(voteBtn){
     if(!currentUser){openAuth("signin");return}
@@ -436,6 +447,16 @@ $("#authForm").addEventListener("submit",async e=>{
   try{profile=await ensureProfile(currentUser)}catch(err){showMessage(message,err.message,true);return}
   setAuthUI();closeAuth();await refreshAll();
 });
+function hideSplash(splash){splash.classList.add("is-hidden");setTimeout(()=>splash.remove(),600)}
+function playSplash(){
+  const splash=$("#loadingScreen");if(!splash)return;
+  const particles=[...splash.querySelectorAll(".loading-particles i")];
+  particles.forEach((p,i)=>{const a=(Math.PI*2*i)/particles.length;const d=90+(i%4)*35;p.style.setProperty("--x",Math.cos(a)*d+"px");p.style.setProperty("--y",Math.sin(a)*d+"px")});
+  setTimeout(()=>splash.classList.add("exploded"),850);
+  setTimeout(()=>splash.classList.add("revealed"),1200);
+  setTimeout(()=>{splash.dataset.animationDone="true";if(splash.dataset.appReady==="true")hideSplash(splash)},2600);
+}
+playSplash();
 async function start(){
   try{
     let {data:{session}}=await db.auth.getSession();

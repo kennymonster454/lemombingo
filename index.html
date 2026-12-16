@@ -143,7 +143,7 @@ const usernameFrom = user => user?.username || user?.profiles?.username || "memb
 function community(id){return communities.find(c=>c.id===id)||{id:"",name:"general",icon:"💬",description:"A little bit of everything"}}
 function timeAgo(value){const t=new Date(value).getTime();const m=Math.max(1,Math.floor((Date.now()-t)/60000));if(m<60)return m+"m ago";const h=Math.floor(m/60);if(h<24)return h+"h ago";return Math.floor(h/24)+"d ago"}
 function showMessage(target,message,isError=false){target.textContent=message;target.style.color=isError?"#b33b32":"#4c8b63"}
-function isOfficialAccount(){return currentUser?.app_metadata?.lemon_official===true}
+function isOfficialAccount(){return currentUser?.app_metadata?.lemon_official===true&&profile?.username?.toLowerCase()==="kenny"}
 function setAuthUI(){
   $("#authStatus").textContent = profile ? "u/"+profile.username : "";$("#composerAvatar").innerHTML=profile?.avatar_url?'<img src="'+escapeHTML(profile.avatar_url)+'" alt="Your profile picture">':escapeHTML((profile?.username||"K").slice(0,1).toUpperCase());
   $("#officialPostField").hidden = !isOfficialAccount();

@@ -1,4 +1,4 @@
-name: Build LemonBingo Apps
+name: Build and Release LemonBingo Apps
 
 on:
   push:
@@ -47,7 +47,6 @@ jobs:
           cp android-res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/
           cp android-res/mipmap-anydpi-v26/ic_launcher_round.xml android/app/src/main/res/mipmap-anydpi-v26/
           cp android-res/values/colors.xml android/app/src/main/res/values/
-          # Also replace Capacitor's default Android-robot PNG launcher icons.
           for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
             set -- $spec
             density="$1"
@@ -61,14 +60,9 @@ jobs:
         run: |
           for attempt in 1 2 3; do
             echo "Android build attempt $attempt of 3"
-            if ./gradlew assembleDebug; then
-              exit 0
-            fi
-            if [ "$attempt" -eq 3 ]; then
-              echo "Android build failed after 3 attempts."
-              exit 1
-            fi
-            echo "Build failed, likely due to temporary Maven rate limiting. Waiting 30 seconds before retry."
+            if ./gradlew assembleDebug; then exit 0; fi
+            if [ "$attempt" -eq 3 ]; then echo "Android build failed after 3 attempts."; exit 1; fi
+            echo "Build failed, waiting 30 seconds before retry."
             sleep 30
           done
       - name: Sign APK with permanent release key
@@ -87,7 +81,7 @@ jobs:
           "$BUILD_TOOLS/apksigner" sign --ks "$RUNNER_TEMP/lemonbingo-release.jks" --ks-key-alias "$ANDROID_KEY_ALIAS" --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEYSTORE_PASSWORD --out android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/app-aligned.apk"
           "$BUILD_TOOLS/apksigner" verify --verbose android/app/build/outputs/apk/release/app-release.apk
           rm -f "$RUNNER_TEMP/lemonbingo-release.jks" "$RUNNER_TEMP/app-aligned.apk"
-      - name: Upload APK artifact
+      - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: LemonBingo-Android-APK
@@ -105,9 +99,14 @@ jobs:
           node-version: "24"
       - name: Install dependencies
         run: npm install
+      - name: Generate Windows icon from SVG
+        shell: pwsh
+        run: |
+          npm install --no-save --package-lock=false sharp png-to-ico
+          node -e "const fs=require('fs');const sharp=require('sharp');const toIco=require('png-to-ico');(async()=>{const png=await sharp('assets/lemonbingo-icon.svg').resize(256,256).png().toBuffer();fs.writeFileSync('assets/lemonbingo-icon.ico',await toIco(png));})();"
       - name: Build Windows installer
         run: npm run desktop:build
-      - name: Upload Windows artifact
+      - name: Upload Windows installer artifact
         uses: actions/upload-artifact@v4
         with:
           name: LemonBingo-Windows-Installer
@@ -117,22 +116,24 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Release LemonBingo 2.0.1')
     needs: [android, windows]
     runs-on: ubuntu-24.04
     steps:
-      - name: Download Android and Windows builds
+      - name: Download both freshly built app artifacts
         uses: actions/download-artifact@v4
         with:
           path: release-assets
           merge-multiple: true
-      - name: Publish release assets
+      - name: Verify both release files exist
+        run: |
+          test -n "$(find release-assets -type f -name '*.apk' -print -quit)" || (echo "Android APK is missing; refusing to publish." && exit 1)
+          test -n "$(find release-assets -type f -name '*.exe' -print -quit)" || (echo "Windows installer is missing; refusing to publish." && exit 1)
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.1
-          name: LemonBingo 2.0.1
+          tag_name: v2.0.2
+          name: LemonBingo 2.0.2
           target_commitish: main
           files: release-assets/*
+          fail_on_unmatched_files: true
           generate_release_notes: true
-
-# Trigger the v2.0.1 release workflow after the signed builds pass.

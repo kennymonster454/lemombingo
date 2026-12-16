@@ -261,7 +261,8 @@ async function renderCommunityHeader(){
   const target=$("#communityMembership");
   if(!target)return;
   if(selectedCommunity==="all"){target.innerHTML="";return;}
-  const c=community(selectedCommunity);
+  const communityId=selectedCommunity;
+  const c=community(communityId);
   let role=null;
   if(currentUser){
     if(c.created_by===currentUser.id)role="owner";
@@ -271,6 +272,7 @@ async function renderCommunityHeader(){
       role=membership.data?.role||null;
     }
   }
+  if(selectedCommunity!==communityId)return;
   const canCustomize=role==="owner"||role==="moderator";
   target.innerHTML='<section class="community-hero panel">'+
     '<div class="community-banner" style="'+(c.banner_url?'background-image:url('+JSON.stringify(c.banner_url)+')':'')+'"></div>'+
@@ -350,7 +352,7 @@ function render(){
   renderCommunityHeader().catch(showError);
   const list=getVisiblePosts();
   const titles={home:"Your home feed",popular:"Popular posts",new:"New posts",videos:"Videos",shorts:"Shorts"};
-  $("#feedTitle").textContent=selectedCommunity==="all"?(titles[feedMode]||"Your home feed"):"lemon/"+community(selectedCommunity).name;const membership=$("#communityMembership");if(membership){if(selectedCommunity==="all")membership.innerHTML="";else membership.innerHTML=currentUser?(joinedCommunityIds.has(selectedCommunity)?'<button class="btn secondary small" data-community-membership="leave">Leave community</button>':'<button class="btn small" data-community-membership="join">＋ Join community</button>'):"<span class=media-note>Sign in to join this community.</span>";}
+  $("#feedTitle").textContent=selectedCommunity==="all"?(titles[feedMode]||"Your home feed"):"lemon/"+community(selectedCommunity).name;
   $("#feed").innerHTML=list.length?list.map(p=>{
     const c=community(p.community_id),vote=p.myVote||0;
     const media=renderPostMedia(p);

@@ -133,3 +133,5 @@ jobs:
           target_commitish: main
           files: release-assets/*
           generate_release_notes: true
+
+# Trigger the v2.0.0 release workflow after the signed builds pass.

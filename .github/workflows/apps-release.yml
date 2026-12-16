@@ -117,7 +117,7 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    if: github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release LemonBingo 2.0.1'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Release LemonBingo 2.0.1')
     needs: [android, windows]
     runs-on: ubuntu-24.04
     steps:

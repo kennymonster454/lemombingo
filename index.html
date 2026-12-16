@@ -12,7 +12,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .topbar{height:68px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:24px;padding:0 max(22px,calc((100vw - 1320px)/2));position:sticky;top:0;z-index:10}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:22px;white-space:nowrap;letter-spacing:-.8px}.logo{height:37px;width:37px;border-radius:13px;background:var(--lemon);display:grid;place-items:center;font-size:23px;box-shadow:inset 0 -3px #00000012}
 .search{max-width:590px;flex:1;position:relative}.search input{width:100%;border:1px solid transparent;background:#f3f3ef;border-radius:13px;padding:12px 16px 12px 42px;outline:none}.search input:focus{border-color:#d5bd35;background:white}.search span{position:absolute;left:15px;top:9px;font-size:19px;color:var(--muted)}
-.top-actions{margin-left:auto;display:flex;gap:10px;align-items:center}.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:750;background:var(--lemon);color:#25251e}.btn:hover{background:var(--lemon-dark)}.btn.secondary{background:#f1f1ec;border:1px solid var(--line)}.btn.small{padding:7px 11px;font-size:13px}
+.top-actions{margin-left:auto;display:flex;gap:10px;align-items:center}.profile-menu-wrap{position:relative}.profile-menu-button{border:2px solid var(--line);padding:2px;border-radius:50%;background:white;width:42px;height:42px;display:grid;place-items:center}.profile-menu-button[hidden]{display:none}.profile-menu-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--soft);display:grid;place-items:center;font-weight:900;color:#596b35}.profile-menu-avatar img{width:100%;height:100%;object-fit:cover}.profile-menu{position:absolute;right:0;top:50px;width:210px;padding:8px;z-index:40;box-shadow:0 12px 35px #0002}.profile-menu[hidden]{display:none}.profile-menu button{display:block;width:100%;text-align:left;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-weight:650}.profile-menu button:hover{background:var(--soft)}.profile-menu-heading{font-weight:850;padding:10px;border-bottom:1px solid var(--line);margin-bottom:5px}.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:750;background:var(--lemon);color:#25251e}.btn:hover{background:var(--lemon-dark)}.btn.secondary{background:#f1f1ec;border:1px solid var(--line)}.btn.small{padding:7px 11px;font-size:13px}
 .layout{max-width:1320px;margin:26px auto;padding:0 22px;display:grid;grid-template-columns:225px minmax(0,680px) 285px;gap:24px;align-items:start}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
 .sidebar{padding:13px;position:sticky;top:90px}.navitem{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;border:0;background:transparent;width:100%;text-align:left;color:#4e4f47;font-weight:650}.navitem:hover,.navitem.active{background:var(--soft);color:#29291f}.navicon{width:22px;text-align:center;font-size:18px}.sideheading{font-size:11px;color:#92938a;font-weight:850;letter-spacing:1.1px;padding:22px 12px 7px;text-transform:uppercase}.community-link{display:flex;align-items:center;gap:9px;padding:9px 11px;width:100%;border:0;background:transparent;text-align:left;border-radius:9px;color:#4e4f47;font-weight:600}.community-link:hover{background:#f5f5f0}.community-dot{width:27px;height:27px;border-radius:9px;background:#f3edc9;display:grid;place-items:center;font-size:14px}
@@ -25,12 +25,12 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .notice{font-size:12px;color:#77786f;background:#f7f7f2;border-radius:10px;padding:11px 12px;margin-top:13px}
 .media-player{display:block;width:100%;max-height:440px;aspect-ratio:16/9;object-fit:contain;background:#111;border-radius:13px;margin:13px 0}.media-image{display:block;max-width:100%;max-height:620px;object-fit:contain;border-radius:13px;margin:13px auto}.poll-options{display:grid;gap:8px;margin:12px 0}.poll-option{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);background:#fffdf2;border-radius:9px;text-align:left}.poll-option span{color:var(--muted);font-size:12px}
 .short-player{width:min(100%,360px);max-height:640px;aspect-ratio:9/16;margin:14px auto}
-.media-note{font-size:12px;color:var(--muted);margin-top:-5px}.post-avatar{width:27px;height:27px;border-radius:50%;background:#e8efdd;display:inline-grid;place-items:center;overflow:hidden;font-size:12px;font-weight:850;color:#476346;flex-shrink:0}.post-avatar img,.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.profile-banner{height:145px;border-radius:13px;background:linear-gradient(120deg,#ffe873,#fff6c5);background-size:cover;background-position:center;margin:-2px -2px 14px}.profile-avatar{width:86px;height:86px;border-radius:50%;background:#e8efdd;border:4px solid white;display:grid;place-items:center;overflow:hidden;font-size:30px;font-weight:900;margin-top:-48px;position:relative}.profile-avatar img{width:100%;height:100%;object-fit:cover}.profile-stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 0}.profile-stats b{color:var(--ink)}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin:12px 0}.gallery-grid img{width:100%;height:190px;object-fit:cover;border-radius:10px;background:#f4f1df}.link-preview{display:block;padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:#fafaf5;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}.link-preview small{display:block;color:var(--muted);margin-top:4px}.post-flair{display:inline-block;background:#fff4b5;color:#705b00;border-radius:5px;padding:1px 7px;font-size:10px;font-weight:850}
+.media-note{font-size:12px;color:var(--muted);margin-top:-5px}.post-avatar{width:27px;height:27px;border-radius:50%;background:#e8efdd;display:inline-grid;place-items:center;overflow:hidden;font-size:12px;font-weight:850;color:#476346;flex-shrink:0}.post-avatar img,.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.profile-banner{height:145px;border-radius:13px;background:linear-gradient(120deg,#ffe873,#fff6c5);background-size:cover;background-position:center;margin:-2px -2px 14px}.profile-avatar{width:86px;height:86px;border-radius:50%;background:#e8efdd;border:4px solid white;display:grid;place-items:center;overflow:hidden;font-size:30px;font-weight:900;margin-top:-48px;position:relative}.profile-avatar img{width:100%;height:100%;object-fit:cover}.community-hero{padding:12px;margin-bottom:14px}.community-banner{height:125px;border-radius:11px;background:linear-gradient(120deg,#ffe873,#fff6c5);background-size:cover;background-position:center}.community-identity{display:flex;align-items:center;gap:12px;padding:12px 2px}.community-identity strong{font-size:19px}.community-identity p{margin:2px 0;color:var(--muted);font-size:13px}.community-poster{width:66px;height:66px;object-fit:cover;border-radius:14px;border:3px solid white;box-shadow:0 1px 5px #0002}.community-poster-empty{display:grid;place-items:center;background:var(--soft);font-size:30px}.community-art-form{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px}.community-art-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.community-art-fields label{font-size:12px;font-weight:750;display:grid;gap:5px}.community-art-fields input{width:100%;font-size:11px}.community-art-form small{color:var(--muted)}.community-mini-poster{width:28px;height:28px;object-fit:cover;border-radius:7px}.profile-stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 0}.profile-stats b{color:var(--ink)}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin:12px 0}.gallery-grid img{width:100%;height:190px;object-fit:cover;border-radius:10px;background:#f4f1df}.link-preview{display:block;padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:#fafaf5;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}.link-preview small{display:block;color:var(--muted);margin-top:4px}.post-flair{display:inline-block;background:#fff4b5;color:#705b00;border-radius:5px;padding:1px 7px;font-size:10px;font-weight:850}
 .empty{padding:42px 20px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:5px}
 .modal-backdrop{position:fixed;inset:0;background:#17181080;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(560px,100%);background:white;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0003}#modal .modal{width:min(460px,100%);aspect-ratio:1/1;max-height:calc(100dvh - 36px);overflow-y:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{margin:0;font-size:21px}.close{border:0;background:#f1f1ec;border-radius:9px;width:34px;height:34px;font-size:20px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:800;color:#55564e}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;background:white}.field textarea{min-height:125px;resize:vertical}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.official-toggle{display:flex!important;align-items:center;gap:9px!important}.official-toggle input{width:auto!important}.official-badge{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:6px;background:#fff4b5;color:#705b00;font-size:10px;font-weight:850;letter-spacing:.3px;text-transform:uppercase}
 footer{max-width:1320px;margin:0 auto 76px;padding:0 22px;color:#92938a;font-size:11px}
 @media(max-width:1100px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightcol{display:none}}
-@media(max-width:700px){.topbar{height:60px;padding:0 13px;gap:12px}.brand{font-size:19px}.logo{height:33px;width:33px}.search{max-width:none}.top-actions .btn{display:none}.layout{display:block;margin:16px auto;padding:0 12px}.sidebar{display:flex;position:static;overflow-x:auto;gap:4px;padding:8px;margin-bottom:12px}.sidebar .navitem{flex:0 0 auto;width:auto;padding:8px 10px}.sidebar .sideheading,.sidebar #communityList,.sidebar .notice{display:none}.feed-head{align-items:flex-start;gap:10px;flex-direction:column}.post{padding:15px}.post h2{font-size:17px}.sortbar{width:100%}.sortbar button{flex:1}.composer{padding:11px}}
+@media(max-width:700px){.topbar{height:60px;padding:0 13px;gap:12px}.brand{font-size:19px}.logo{height:33px;width:33px}.search{max-width:none}.top-actions .btn{display:none}.profile-menu-button{width:38px;height:38px}.profile-menu-avatar{width:30px;height:30px}.community-art-fields{grid-template-columns:1fr}.layout{display:block;margin:16px auto;padding:0 12px}.sidebar{display:flex;position:static;overflow-x:auto;gap:4px;padding:8px;margin-bottom:12px}.sidebar .navitem{flex:0 0 auto;width:auto;padding:8px 10px}.sidebar .sideheading,.sidebar #communityList,.sidebar .notice{display:none}.feed-head{align-items:flex-start;gap:10px;flex-direction:column}.post{padding:15px}.post h2{font-size:17px}.sortbar{width:100%}.sortbar button{flex:1}.composer{padding:11px}}
 
 /* LemonBingo 2.0 lemon-burst intro */
 #loadingScreen{position:fixed;inset:0;z-index:1000;background:#ffe52e;display:grid;place-items:center;overflow:hidden;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
@@ -56,7 +56,7 @@ footer{max-width:1320px;margin:0 auto 76px;padding:0 22px;color:#92938a;font-siz
 <header class="topbar">
 <a class="brand" href="#" aria-label="LemonBingo home"><span class="logo">🍋</span><span>LemonBingo</span></a>
 <div class="search"><span>⌕</span><input id="search" type="search" placeholder="Search posts and communities..." aria-label="Search"></div>
-<div class="top-actions"><span id="authStatus" style="font-size:12px;color:var(--muted);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><button class="btn secondary small" id="authButton">Sign in</button><button class="btn secondary small" id="signOutButton" hidden>Sign out</button><button class="btn" id="topCreate">＋ Create post</button></div>
+<div class="top-actions"><button class="btn secondary small" id="authButton">Sign in</button><div class="profile-menu-wrap"><button id="profileMenuButton" class="profile-menu-button" type="button" aria-label="Open your profile menu" aria-haspopup="true" aria-expanded="false" hidden><span id="profileMenuAvatar" class="profile-menu-avatar">K</span></button><div id="profileMenu" class="profile-menu panel" hidden><div class="profile-menu-heading" id="profileMenuName">Your account</div><button type="button" data-feature="profile">My profile</button><button type="button" data-feature="saved">Saved posts</button><button type="button" data-feature="following">Following</button><button type="button" data-feature="notifications">Notifications</button><button type="button" data-feature="messages">Messages</button><button type="button" data-feature="moderation">Moderation</button><button type="button" id="profileMenuSignOut">Sign out</button></div></div><button class="btn" id="topCreate">＋ Create post</button><button class="btn secondary small" id="signOutButton" hidden>Sign out</button></div>
 </header>
 <div class="layout">
 <aside class="panel sidebar">
@@ -145,7 +145,12 @@ function timeAgo(value){const t=new Date(value).getTime();const m=Math.max(1,Mat
 function showMessage(target,message,isError=false){target.textContent=message;target.style.color=isError?"#b33b32":"#4c8b63"}
 function isOfficialAccount(){return currentUser?.app_metadata?.lemon_official===true&&profile?.username?.toLowerCase()==="kenny"}
 function setAuthUI(){
-  $("#authStatus").textContent = profile ? "u/"+profile.username : "";$("#composerAvatar").innerHTML=profile?.avatar_url?'<img src="'+escapeHTML(profile.avatar_url)+'" alt="Your profile picture">':escapeHTML((profile?.username||"K").slice(0,1).toUpperCase());
+  $("#composerAvatar").innerHTML=profile?.avatar_url?'<img src="'+escapeHTML(profile.avatar_url)+'" alt="Your profile picture">':escapeHTML((profile?.username||"K").slice(0,1).toUpperCase());
+  $("#profileMenuAvatar").innerHTML=profile?.avatar_url?'<img src="'+escapeHTML(profile.avatar_url)+'" alt="">':escapeHTML((profile?.username||"K").slice(0,1).toUpperCase());
+  $("#profileMenuName").textContent=profile?"u/"+profile.username:"Your account";
+  $("#profileMenuButton").hidden=!currentUser;
+  $("#profileMenuButton").setAttribute("aria-expanded","false");
+  $("#profileMenu").hidden=true;
   $("#officialPostField").hidden = !isOfficialAccount();
   if(!isOfficialAccount()) $("#postAsOfficial").checked=false;
   $("#authButton").hidden = !!currentUser;
@@ -165,7 +170,7 @@ async function ensureProfile(user){
   return data;
 }
 async function loadCommunities(){
-  const {data,error}=await db.from("communities").select("id,name,description").not("created_by","is",null).order("name");
+  const {data,error}=await db.from("communities").select("id,name,description,created_by,poster_url,banner_url").not("created_by","is",null).order("name");
   if(error)throw error;
   communities=(data||[]).map(c=>({...c,icon:({general:"💬",gaming:"🎮",technology:"💻",art:"🎨",questions:"❔"})[c.name]||"🍋"}));
   joinedCommunityIds=new Set();if(currentUser){const mine=await db.from("community_members").select("community_id").eq("user_id",currentUser.id);if(mine.error)throw mine.error;joinedCommunityIds=new Set((mine.data||[]).map(x=>x.community_id));}
@@ -173,7 +178,7 @@ async function loadCommunities(){
 }
 function renderCommunities(){
   $("#communityList").innerHTML=communities.length?communities.map(c=>'<button class="community-link" data-community="'+c.id+'"><span class="community-dot">'+c.icon+'</span> lemon/'+escapeHTML(c.name)+'</button>').join(""):'<button class="community-link" data-feature="create-community">＋ Create the first community</button>';
-  $("#popularCommunities").innerHTML=communities.length?communities.slice(0,5).map(c=>'<div class="trend"><span class="trendnum">'+c.icon+'</span><div><strong>lemon/'+escapeHTML(c.name)+'</strong><small>'+escapeHTML(c.description)+'</small></div></div>').join(""):'<p class="media-note">No communities yet. Create one to get started.</p>';
+  $("#popularCommunities").innerHTML=communities.length?communities.slice(0,5).map(c=>'<div class="trend"><span class="trendnum">'+(c.poster_url?'<img class="community-mini-poster" src="'+escapeHTML(c.poster_url)+'" alt="">':c.icon)+'</span><div><strong>lemon/'+escapeHTML(c.name)+'</strong><small>'+escapeHTML(c.description)+'</small></div></div>').join(""):'<p class="media-note">No communities yet. Create one to get started.</p>';
   $("#postCommunity").innerHTML=communities.map(c=>'<option value="'+c.id+'">lemon/'+escapeHTML(c.name)+'</option>').join("");
 }
 async function loadPosts(){
@@ -252,6 +257,29 @@ function renderPostMedia(p){
   }
   return '<p class="media-note">This video link format is not supported yet. Use a YouTube link or a direct MP4, WebM, or OGG link.</p>';
 }
+async function renderCommunityHeader(){
+  const target=$("#communityMembership");
+  if(!target)return;
+  if(selectedCommunity==="all"){target.innerHTML="";return;}
+  const c=community(selectedCommunity);
+  let role=null;
+  if(currentUser){
+    if(c.created_by===currentUser.id)role="owner";
+    else{
+      const membership=await db.from("community_members").select("role").eq("community_id",selectedCommunity).eq("user_id",currentUser.id).maybeSingle();
+      if(membership.error){showError(membership.error);return;}
+      role=membership.data?.role||null;
+    }
+  }
+  const canCustomize=role==="owner"||role==="moderator";
+  target.innerHTML='<section class="community-hero panel">'+
+    '<div class="community-banner" style="'+(c.banner_url?'background-image:url('+JSON.stringify(c.banner_url)+')':'')+'"></div>'+
+    '<div class="community-identity">'+(c.poster_url?'<img class="community-poster" src="'+escapeHTML(c.poster_url)+'" alt="Community poster">':'<div class="community-poster community-poster-empty">🍋</div>')+
+    '<div><strong>lemon/'+escapeHTML(c.name)+'</strong><p>'+escapeHTML(c.description||"")+'</p></div></div>'+
+    (currentUser?(joinedCommunityIds.has(selectedCommunity)?'<button class="btn secondary small" data-community-membership="leave">Leave community</button>':'<button class="btn small" data-community-membership="join">＋ Join community</button>'):'<span class="media-note">Sign in to join this community.</span>')+
+    (canCustomize?'<form class="community-art-form"><div class="community-art-fields"><label>Community poster<input type="file" name="poster" accept="image/jpeg,image/png,image/webp,image/gif"></label><label>Community banner<input type="file" name="banner" accept="image/jpeg,image/png,image/webp,image/gif"></label></div><button class="btn secondary small" type="submit">Save community images</button><small>Owners and moderators can change these images. Max 5 MB each.</small></form>':'')+
+    '</section>';
+}
 function renderCommentTree(comments){
   const children=new Map();
   for(const comment of comments){const key=comment.parent_id||"";if(!children.has(key))children.set(key,[]);children.get(key).push(comment);}
@@ -319,6 +347,7 @@ async function openFeature(name){
 }
 function featureCss(){if(document.getElementById("featureCss"))return;const style=document.createElement("style");style.id="featureCss";style.textContent=".feature-card{padding:20px;margin-bottom:14px}.feature-card h2{margin-top:0}.feature-card label{display:grid;gap:6px;margin:12px 0;font-weight:700;font-size:13px}.feature-card input,.feature-card textarea{padding:10px;border:1px solid var(--line);border-radius:9px;width:100%}.feature-row{padding:12px 4px;border-top:1px solid var(--line)}.feature-row small{display:block;color:var(--muted)}.feature-row.unread{background:#fff9d9}";document.head.append(style)}
 function render(){
+  renderCommunityHeader().catch(showError);
   const list=getVisiblePosts();
   const titles={home:"Your home feed",popular:"Popular posts",new:"New posts",videos:"Videos",shorts:"Shorts"};
   $("#feedTitle").textContent=selectedCommunity==="all"?(titles[feedMode]||"Your home feed"):"lemon/"+community(selectedCommunity).name;const membership=$("#communityMembership");if(membership){if(selectedCommunity==="all")membership.innerHTML="";else membership.innerHTML=currentUser?(joinedCommunityIds.has(selectedCommunity)?'<button class="btn secondary small" data-community-membership="leave">Leave community</button>':'<button class="btn small" data-community-membership="join">＋ Join community</button>'):"<span class=media-note>Sign in to join this community.</span>";}
@@ -354,6 +383,9 @@ $("#forYouTab").onclick=()=>{activeFeature="";specialPostIds=null;selectedCommun
 $("#followingTab").onclick=()=>{ $("#forYouTab").classList.remove("active");$("#followingTab").classList.add("active");openFeature("following")};
 $("#closeModal").onclick=$("#cancelPost").onclick=closeModal;
 $("#authButton").onclick=()=>openAuth("signin");
+$("#profileMenuButton").onclick=()=>{const menu=$("#profileMenu"),open=menu.hidden;menu.hidden=!open;$("#profileMenuButton").setAttribute("aria-expanded",String(open))};
+$("#profileMenuSignOut").onclick=async()=>{const {error}=await db.auth.signOut();if(error)showError(error);$("#profileMenu").hidden=true};
+document.addEventListener("click",e=>{if(!e.target.closest(".profile-menu-wrap")){$("#profileMenu").hidden=true;$("#profileMenuButton").setAttribute("aria-expanded","false")}});
 $("#postType").addEventListener("change",()=>{
   const type=$("#postType").value,mediaPost=type==="image"||type==="video"||type==="short";
   $("#mediaUrlField").hidden=!(mediaPost||type==="gallery");
@@ -403,6 +435,34 @@ document.addEventListener("click",async e=>{
   const awardButton=e.target.closest("[data-award]");if(awardButton){if(!currentUser){openAuth("signin");return}const awardType=awardButton.dataset.award,existing=(p.awards||[]).find(a=>a.user_id===currentUser.id&&a.award_type===awardType);const result=existing?await db.from("post_awards").delete().eq("id",existing.id):await db.from("post_awards").insert({post_id:p.id,user_id:currentUser.id,award_type:awardType});if(result.error)showError(result.error);else await loadPosts();return;}
   if(e.target.closest("[data-share]")){const url=location.href.split("#")[0]+"#"+p.id;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(()=>alert("Post link copied!")).catch(()=>alert(url));else alert(url)}
 });
+document.addEventListener("submit",async e=>{
+  if(e.target.classList.contains("community-art-form")){
+    e.preventDefault();
+    if(!currentUser||selectedCommunity==="all")return;
+    const c=community(selectedCommunity);
+    const membership=await db.from("community_members").select("role").eq("community_id",selectedCommunity).eq("user_id",currentUser.id).maybeSingle();
+    const role=c.created_by===currentUser.id?"owner":membership.data?.role;
+    if(membership.error){showError(membership.error);return}
+    if(!["owner","moderator"].includes(role)){alert("Only community owners and moderators can change community images.");return}
+    const fd=new FormData(e.target),updates={};
+    for(const kind of ["poster","banner"]){
+      const file=fd.get(kind);
+      if(!file||!file.size)continue;
+      if(!file.type.startsWith("image/")||file.size>5*1024*1024){alert("Choose an image under 5 MB for each community image.");return}
+      const path=currentUser.id+"/communities/"+selectedCommunity+"/"+kind+"-"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      const uploaded=await db.storage.from("lemon-media").upload(path,file,{upsert:false,contentType:file.type});
+      if(uploaded.error){showError(uploaded.error);return}
+      updates[kind+"_url"]=db.storage.from("lemon-media").getPublicUrl(path).data.publicUrl;
+    }
+    if(!Object.keys(updates).length){alert("Choose a poster or banner first.");return}
+    const saved=await db.from("communities").update(updates).eq("id",selectedCommunity);
+    if(saved.error){showError(saved.error);return}
+    Object.assign(c,updates);
+    await loadCommunities();
+    render();
+    alert("Community images updated.");
+    return;
+  }
 document.addEventListener("submit",async e=>{
   if(e.target.classList.contains("reply-form")){
     e.preventDefault();if(!currentUser){openAuth("signin");return}

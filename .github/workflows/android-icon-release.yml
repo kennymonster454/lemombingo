@@ -1,4 +1,4 @@
-# Trigger a fresh Android-only rebuild.
+# Android-only rebuild; keeps the existing Windows installer untouched.
 name: Rebuild Android icon and update release
 
 on:
@@ -30,6 +30,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+      - name: Install ImageMagick
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
       - name: Install dependencies
         run: npm install
       - name: Prepare Capacitor Android project and force launcher resources

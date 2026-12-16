@@ -4,8 +4,4 @@
   <path d="M263 139c20-48 68-69 119-48-9 48-49 77-100 68" fill="#36A844" stroke="#16752F" stroke-width="12" stroke-linejoin="round"/>
   <path d="M282 145q42-37 82-44" fill="none" stroke="#B8F17A" stroke-width="8" stroke-linecap="round"/>
   <path d="M143 211q35-30 70-20" fill="none" stroke="#FFFCA3" stroke-width="17" stroke-linecap="round"/>
-  <!-- Santa hat -->
-  <path d="M139 151c18-48 59-79 111-81 42-2 72 20 87 53-36-11-63 1-88 28z" fill="#E53935" stroke="#A91F25" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M139 151c35 8 72 5 110-3 34-7 62-6 88 5l-8 28c-29-11-56-12-86-5-39 9-75 10-111 1z" fill="#FFFDF4" stroke="#D8D2C5" stroke-width="8" stroke-linejoin="round"/>
-  <circle cx="339" cy="123" r="22" fill="#FFFDF4" stroke="#D8D2C5" stroke-width="8"/>
 </svg>

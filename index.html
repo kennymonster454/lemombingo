@@ -463,6 +463,7 @@ document.addEventListener("submit",async e=>{
     alert("Community images updated.");
     return;
   }
+});
 document.addEventListener("submit",async e=>{
   if(e.target.classList.contains("reply-form")){
     e.preventDefault();if(!currentUser){openAuth("signin");return}

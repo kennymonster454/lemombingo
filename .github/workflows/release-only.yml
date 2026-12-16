@@ -1,0 +1,49 @@
+name: Release LemonBingo Apps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/release-only.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    name: Publish existing app builds
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download already-built Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: LemonBingo-Android-APK
+          path: release-assets/android
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 49869957292
+
+      - name: Download already-built Windows installer
+        uses: actions/download-artifact@v4
+        with:
+          name: LemonBingo-Windows-Installer
+          path: release-assets/windows
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 49869957292
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.1
+          name: LemonBingo 2.0.1
+          body: |
+            LemonBingo 2.0.1
+
+            Includes the Android APK and Windows installer built from the post overflow-menu update.
+          files: |
+            release-assets/android/*
+            release-assets/windows/*
+          fail_on_unmatched_files: true

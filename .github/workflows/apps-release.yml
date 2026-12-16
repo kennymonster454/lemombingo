@@ -44,6 +44,15 @@ jobs:
           cp android-res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/
           cp android-res/mipmap-anydpi-v26/ic_launcher_round.xml android/app/src/main/res/mipmap-anydpi-v26/
           cp android-res/values/colors.xml android/app/src/main/res/values/
+          # Also replace Capacitor's default Android-robot PNG launcher icons.
+          for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
+            set -- $spec
+            density="$1"
+            pixels="$2"
+            mkdir -p "android/app/src/main/res/mipmap-$density"
+            convert assets/lemonbingo-icon.svg -background none -resize "${pixels}x${pixels}" "android/app/src/main/res/mipmap-$density/ic_launcher.png"
+            cp "android/app/src/main/res/mipmap-$density/ic_launcher.png" "android/app/src/main/res/mipmap-$density/ic_launcher_round.png"
+          done
       - name: Build APK
         working-directory: android
         run: ./gradlew assembleDebug

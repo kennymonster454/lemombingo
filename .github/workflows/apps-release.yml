@@ -57,7 +57,19 @@ jobs:
           done
       - name: Build APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: |
+          for attempt in 1 2 3; do
+            echo "Android build attempt $attempt of 3"
+            if ./gradlew assembleDebug; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Android build failed after 3 attempts."
+              exit 1
+            fi
+            echo "Build failed, likely due to temporary Maven rate limiting. Waiting 30 seconds before retry."
+            sleep 30
+          done
       - name: Sign APK with permanent release key
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}

@@ -117,7 +117,7 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    if: github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish LemonBingo v2.0.0'
+    if: github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release LemonBingo 2.0.1'
     needs: [android, windows]
     runs-on: ubuntu-24.04
     steps:
@@ -129,10 +129,10 @@ jobs:
       - name: Publish release assets
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.0
-          name: LemonBingo 2.0.0
+          tag_name: v2.0.1
+          name: LemonBingo 2.0.1
           target_commitish: main
           files: release-assets/*
           generate_release_notes: true
 
-# Trigger the v2.0.0 release workflow after the signed builds pass.
+# Trigger the v2.0.1 release workflow after the signed builds pass.

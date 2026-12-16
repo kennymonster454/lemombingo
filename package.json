@@ -36,7 +36,8 @@
             "x64"
           ]
         }
-      ]
+      ],
+      "icon": "assets/lemonbingo-icon.ico"
     },
     "nsis": {
       "oneClick": false,

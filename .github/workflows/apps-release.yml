@@ -2,7 +2,7 @@ name: Build LemonBingo Apps
 
 on:
   push:
-    branches: [main]
+    branches: [main, "release/*"]
     tags: ["v*"]
     paths:
       - "index.html"
@@ -71,7 +71,7 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/heads/release/')
     needs: [android, windows]
     runs-on: ubuntu-24.04
     steps:
@@ -83,5 +83,7 @@ jobs:
       - name: Publish release assets
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v1.0.0
+          target_commitish: main
           files: release-assets/*
           generate_release_notes: true

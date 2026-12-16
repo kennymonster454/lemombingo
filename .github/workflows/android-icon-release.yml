@@ -1,3 +1,4 @@
+# Trigger a fresh Android-only rebuild.
 name: Rebuild Android icon and update release
 
 on:

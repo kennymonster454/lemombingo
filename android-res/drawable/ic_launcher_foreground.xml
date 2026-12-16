@@ -1,6 +1,25 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-  <path android:fillColor="#FFF12B" android:strokeColor="#D99B00" android:strokeWidth="2.8" android:strokeLineJoin="round" android:pathData="M53,28 C43,20 30,23 28,34 C17,36 12,46 17,55 C13,65 19,75 29,77 C32,87 43,91 52,86 C61,93 74,89 78,80 C89,80 95,70 91,60 C96,50 90,39 80,37 C77,27 64,22 55,29 Z"/>
-  <path android:fillColor="#36A844" android:strokeColor="#16752F" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M55,29 C60,15 74,10 88,16 C85,30 72,38 58,35 Z"/>
-  <path android:fillColor="#B8F17A" android:pathData="M60,29 C69,21 77,18 84,18 C76,23 69,28 62,32 Z"/>
-  <path android:fillColor="#FFFFA8" android:pathData="M31,45 C38,39 45,40 50,42 C43,43 38,46 33,50 Z"/>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Lemon-shaped mascot body -->
+    <path android:fillColor="#FFF12B" android:strokeColor="#D99B00" android:strokeWidth="2.8" android:strokeLineJoin="round"
+        android:pathData="M53,28 C43,20 30,23 28,34 C17,36 12,46 17,55 C13,65 19,75 29,77 C32,87 43,91 52,86 C61,93 74,89 78,80 C89,80 95,70 91,60 C96,50 90,39 80,37 C77,27 64,22 55,29 Z"/>
+    <!-- Green leaf -->
+    <path android:fillColor="#36A844" android:strokeColor="#16752F" android:strokeWidth="1.8" android:strokeLineJoin="round"
+        android:pathData="M55,29 C60,15 74,10 88,16 C85,30 72,38 58,35 Z"/>
+    <path android:fillColor="#B8F17A" android:pathData="M60,29 C69,21 77,18 84,18 C76,23 69,28 62,32 Z"/>
+    <!-- Eye whites and pupils -->
+    <path android:fillColor="#FFFFFF" android:pathData="M35,48 C35,41 39,37 44,37 C49,37 53,42 53,49 C53,56 49,61 44,61 C39,61 35,56 35,48 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M57,49 C57,42 61,37 66,37 C71,37 75,42 75,49 C75,56 71,61 66,61 C61,61 57,56 57,49 Z"/>
+    <path android:fillColor="#263238" android:pathData="M41,49 C41,45 43,43 46,43 C49,43 50,46 50,50 C50,54 48,57 45,57 C42,57 41,54 41,49 Z"/>
+    <path android:fillColor="#263238" android:pathData="M63,49 C63,45 65,43 68,43 C71,43 72,46 72,50 C72,54 70,57 67,57 C64,57 63,54 63,49 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M44,45 C46,44 47,46 47,47 C47,48 46,49 45,49 C44,49 43,47 44,45 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M66,45 C68,44 69,46 69,47 C69,48 68,49 67,49 C66,49 65,47 66,45 Z"/>
+    <!-- Smile and cheeks -->
+    <path android:fillColor="#00000000" android:strokeColor="#8A4B00" android:strokeWidth="2.8" android:strokeLineCap="round"
+        android:pathData="M43,69 C49,78 61,78 67,69"/>
+    <path android:fillColor="#FF9E80" android:pathData="M29,65 C32,62 37,63 39,66 C37,70 32,71 29,68 Z"/>
+    <path android:fillColor="#FF9E80" android:pathData="M73,66 C75,63 80,62 83,65 L83,68 C80,71 75,70 73,66 Z"/>
 </vector>

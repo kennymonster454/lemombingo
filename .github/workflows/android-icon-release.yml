@@ -40,9 +40,9 @@ jobs:
           cp index.html www/index.html
           npx cap add android
           npx cap sync android
-          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
-          cp android-res/drawable/ic_launcher_foreground.xml android/app/src/main/res/drawable/ic_launcher_foreground.xml
+          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/drawable-nodpi android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
           cp android-res/drawable/ic_launcher_monochrome.xml android/app/src/main/res/drawable/ic_launcher_monochrome.xml
+          convert assets/lemonbingo-icon.svg -background none -resize 432x432 android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png
           cp android-res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
           cp android-res/mipmap-anydpi-v26/ic_launcher_round.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
           cp android-res/values/colors.xml android/app/src/main/res/values/colors.xml

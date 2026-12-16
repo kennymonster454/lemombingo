@@ -8,6 +8,8 @@ on:
       - "package.json"
       - "package-lock.json"
       - "capacitor.config.json"
+      - "assets/lemonbingo-icon.svg"
+      - "android-res/**"
       - "desktop/**"
       - ".github/workflows/apps-release.yml"
   workflow_dispatch:
@@ -37,6 +39,11 @@ jobs:
           cp index.html www/index.html
           npx cap add android
           npx cap sync android
+          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
+          cp android-res/drawable/ic_launcher_foreground.xml android/app/src/main/res/drawable/
+          cp android-res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/
+          cp android-res/mipmap-anydpi-v26/ic_launcher_round.xml android/app/src/main/res/mipmap-anydpi-v26/
+          cp android-res/values/colors.xml android/app/src/main/res/values/
       - name: Build APK
         working-directory: android
         run: ./gradlew assembleDebug

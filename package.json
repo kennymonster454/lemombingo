@@ -1,17 +1,46 @@
 {
-  "name": "lemonbingo-android",
+  "name": "lemonbingo",
   "version": "1.0.0",
   "private": true,
-  "description": "Android wrapper for the LemonBingo website",
+  "description": "LemonBingo community app for Android and Windows",
+  "main": "desktop/main.cjs",
   "scripts": {
-    "android:sync": "mkdir -p www && cp index.html www/index.html && cap sync android",
-    "android:build": "npm run android:sync && cd android && ./gradlew assembleDebug"
+    "android:build": "mkdir -p www && cp index.html www/index.html && cap sync android",
+    "desktop:build": "electron-builder --win nsis --x64"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.4.3"
+    "@capacitor/cli": "^7.4.3",
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.lemonbingo.desktop",
+    "productName": "LemonBingo",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**/*",
+      "index.html",
+      "capacitor.config.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
   }
 }

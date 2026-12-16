@@ -2,7 +2,7 @@
 create or replace function public.enforce_lemonbingo_official_author()
 returns trigger
 language plpgsql
-security definer
+security invoker
 set search_path = public
 as $$
 begin

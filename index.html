@@ -338,7 +338,7 @@ async function openFeature(name){
 }
 function featureCss(){if(document.getElementById("featureCss"))return;const style=document.createElement("style");style.id="featureCss";style.textContent=".feature-card{padding:20px;margin-bottom:14px}.feature-card h2{margin-top:0}.feature-card label{display:grid;gap:6px;margin:12px 0;font-weight:700;font-size:13px}.feature-card input,.feature-card textarea{padding:10px;border:1px solid var(--line);border-radius:9px;width:100%}.feature-row{padding:12px 4px;border-top:1px solid var(--line)}.feature-row small{display:block;color:var(--muted)}.feature-row.unread{background:#fff9d9}";document.head.append(style)}
 function render(){
-  renderCommunityHeader().catch(showError);
+  renderCommunityHeader();
   const list=getVisiblePosts();
   const titles={home:"Your home feed",popular:"Popular posts",new:"New posts",videos:"Videos",shorts:"Shorts"};
   $("#feedTitle").textContent=selectedCommunity==="all"?(titles[feedMode]||"Your home feed"):"lemon/"+community(selectedCommunity).name;

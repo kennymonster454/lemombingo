@@ -1,14 +1,7 @@
-# Android-only release; rebuilds the plain LemonBingo lemon launcher icon.
+# Android-only release; rebuilds the LemonBingo vector mascot launcher icon.
 name: Rebuild Android icon and update release
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/android-icon-release.yml"
-      - "assets/lemonbingo-icon.svg"
-      - "android-res/**"
-      - "capacitor.config.json"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +9,7 @@ permissions:
 
 jobs:
   android:
-    name: Build Android APK with corrected lemon launcher icon
+    name: Build Android APK with LemonBingo vector mascot icon
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -65,7 +58,7 @@ jobs:
           app.set("{%s}roundIcon" % ns, "@mipmap/ic_launcher_round")
           tree.write(path, encoding="utf-8", xml_declaration=True)
           PY
-          sed -i -E 's/versionCode [0-9]+/versionCode 3/; s/versionName "[^"]+"/versionName "2.0.3"/' android/app/build.gradle
+          sed -i -E 's/versionCode [0-9]+/versionCode 4/; s/versionName "[^"]+"/versionName "2.0.4"/' android/app/build.gradle
           grep -nE 'versionCode|versionName' android/app/build.gradle
           grep -o 'android:icon="[^"]*"\|android:roundIcon="[^"]*"' android/app/src/main/AndroidManifest.xml
       - name: Build APK
@@ -90,13 +83,13 @@ jobs:
       - name: Verify package version and launcher icon
         run: |
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
-          "$BUILD_TOOLS/aapt" dump badging android/app/build/outputs/apk/release/app-release.apk | grep -E "package:|application-label:|application-icon|application:.*versionCode='3'.*versionName='2.0.3'"
+          "$BUILD_TOOLS/aapt" dump badging android/app/build/outputs/apk/release/app-release.apk | grep -E "package:|application-label:|application-icon|application:.*versionCode='4'.*versionName='2.0.4'"
           unzip -l android/app/build/outputs/apk/release/app-release.apk | grep -E 'mipmap-anydpi-v26/ic_launcher.xml|drawable/ic_launcher_foreground.xml|drawable/ic_launcher_monochrome.xml'
-      - name: Publish Android 2.0.3 release
+      - name: Publish Android 2.0.4 release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.3
-          name: LemonBingo 2.0.3
+          tag_name: v2.0.4
+          name: LemonBingo 2.0.4
           target_commitish: main
           files: android/app/build/outputs/apk/release/app-release.apk
           fail_on_unmatched_files: true

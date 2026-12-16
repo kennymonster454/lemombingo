@@ -103,7 +103,7 @@ jobs:
         shell: pwsh
         run: |
           npm install --no-save --package-lock=false sharp png-to-ico
-          node -e "const fs=require('fs');const sharp=require('sharp');const toIco=require('png-to-ico');(async()=>{const png=await sharp('assets/lemonbingo-icon.svg').resize(256,256).png().toBuffer();fs.writeFileSync('assets/lemonbingo-icon.ico',await toIco(png));})();"
+          node -e "const fs=require('fs');const sharp=require('sharp');const icoModule=require('png-to-ico');const toIco=icoModule.default||icoModule; (async()=>{const png=await sharp('assets/lemonbingo-icon.svg').resize(256,256).png().toBuffer();const ico=await toIco(png);fs.writeFileSync('assets/lemonbingo-icon.ico',ico);})().catch(e=>{console.error(e);process.exit(1);});"
       - name: Build Windows installer
         run: npm run desktop:build
       - name: Upload Windows installer artifact

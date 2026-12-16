@@ -2,8 +2,7 @@ name: Build LemonBingo Apps
 
 on:
   push:
-    branches: [main, "release/*"]
-    tags: ["v*"]
+    branches: [main]
     paths:
       - "index.html"
       - "package.json"
@@ -71,7 +70,7 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    if: startsWith(github.ref, 'refs/heads/release/')
+    if: github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish LemonBingo v1.0.0'
     needs: [android, windows]
     runs-on: ubuntu-24.04
     steps:

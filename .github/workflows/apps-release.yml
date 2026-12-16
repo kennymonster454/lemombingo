@@ -9,6 +9,7 @@ on:
       - "package-lock.json"
       - "capacitor.config.json"
       - "assets/lemonbingo-icon.svg"
+      - "assets/lemonbingo-icon.ico"
       - "android-res/**"
       - "desktop/**"
       - ".github/workflows/apps-release.yml"

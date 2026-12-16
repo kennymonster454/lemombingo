@@ -257,29 +257,18 @@ function renderPostMedia(p){
   }
   return '<p class="media-note">This video link format is not supported yet. Use a YouTube link or a direct MP4, WebM, or OGG link.</p>';
 }
-async function renderCommunityHeader(){
+function renderCommunityHeader(){
   const target=$("#communityMembership");
   if(!target)return;
   if(selectedCommunity==="all"){target.innerHTML="";return;}
-  const communityId=selectedCommunity;
-  const c=community(communityId);
-  let role=null;
-  if(currentUser){
-    if(c.created_by===currentUser.id)role="owner";
-    else{
-      const membership=await db.from("community_members").select("role").eq("community_id",selectedCommunity).eq("user_id",currentUser.id).maybeSingle();
-      if(membership.error){showError(membership.error);return;}
-      role=membership.data?.role||null;
-    }
-  }
-  if(selectedCommunity!==communityId)return;
-  const canCustomize=role==="owner"||role==="moderator";
+  const c=community(selectedCommunity);
+  const canCustomize=!!currentUser&&c.created_by===currentUser.id;
   target.innerHTML='<section class="community-hero panel">'+
     '<div class="community-banner" style="'+(c.banner_url?'background-image:url('+JSON.stringify(c.banner_url)+')':'')+'"></div>'+
     '<div class="community-identity">'+(c.poster_url?'<img class="community-poster" src="'+escapeHTML(c.poster_url)+'" alt="Community poster">':'<div class="community-poster community-poster-empty">🍋</div>')+
     '<div><strong>lemon/'+escapeHTML(c.name)+'</strong><p>'+escapeHTML(c.description||"")+'</p></div></div>'+
     (currentUser?(joinedCommunityIds.has(selectedCommunity)?'<button class="btn secondary small" data-community-membership="leave">Leave community</button>':'<button class="btn small" data-community-membership="join">＋ Join community</button>'):'<span class="media-note">Sign in to join this community.</span>')+
-    (canCustomize?'<form class="community-art-form"><div class="community-art-fields"><label>Community poster<input type="file" name="poster" accept="image/jpeg,image/png,image/webp,image/gif"></label><label>Community banner<input type="file" name="banner" accept="image/jpeg,image/png,image/webp,image/gif"></label></div><button class="btn secondary small" type="submit">Save community images</button><small>Owners and moderators can change these images. Max 5 MB each.</small></form>':'')+
+    (canCustomize?'<form class="community-art-form"><div class="community-art-fields"><label>Community poster<input type="file" name="poster" accept="image/jpeg,image/png,image/webp,image/gif"></label><label>Community banner<input type="file" name="banner" accept="image/jpeg,image/png,image/webp,image/gif"></label></div><button class="btn secondary small" type="submit">Save community images</button><small>Community creators can change these images. Max 5 MB each.</small></form>':'')+
     '</section>';
 }
 function renderCommentTree(comments){
@@ -442,10 +431,7 @@ document.addEventListener("submit",async e=>{
     e.preventDefault();
     if(!currentUser||selectedCommunity==="all")return;
     const c=community(selectedCommunity);
-    const membership=await db.from("community_members").select("role").eq("community_id",selectedCommunity).eq("user_id",currentUser.id).maybeSingle();
-    const role=c.created_by===currentUser.id?"owner":membership.data?.role;
-    if(membership.error){showError(membership.error);return}
-    if(!["owner","moderator"].includes(role)){alert("Only community owners and moderators can change community images.");return}
+    if(c.created_by!==currentUser.id){alert("Only the community creator can change its images.");return}
     const fd=new FormData(e.target),updates={};
     for(const kind of ["poster","banner"]){
       const file=fd.get(kind);

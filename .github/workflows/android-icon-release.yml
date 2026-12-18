@@ -89,12 +89,12 @@ jobs:
       - name: Verify package version and launcher icon
         run: |
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
-          "$BUILD_TOOLS/aapt" dump badging android/app/build/outputs/apk/release/app-release.apk | grep -E "package:|application-label:|application-icon|application:.*versionCode='5'.*versionName='2.0.5'"
+          "$BUILD_TOOLS/aapt" dump badging android/app/build/outputs/apk/release/app-release.apk | grep -E "package:|application-label:|application-icon|application:.*versionCode='6'.*versionName='2.0.6'"
           echo "Checking the actual launcher PNG files packaged in the APK"
           # AAPT adds the -v4 qualifier to compiled density-specific resource paths.
           unzip -l android/app/build/outputs/apk/release/app-release.apk | grep -E 'res/mipmap-(mdpi|hdpi|xhdpi|xxhdpi|xxxhdpi)(-v4)?/ic_launcher(_round)?\.png'
           if unzip -l android/app/build/outputs/apk/release/app-release.apk | grep -q 'res/mipmap-anydpi-v26/ic_launcher.xml'; then echo "Unexpected adaptive icon resource remains"; exit 1; fi
-      - name: Publish Android 2.0.5 release
+      - name: Publish Android 2.0.6 release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v2.0.6
